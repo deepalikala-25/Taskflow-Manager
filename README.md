@@ -1,7 +1,24 @@
-# TaskFlow (Part 1)
+React + TypeScript + Vite
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-React 18 + TypeScript + Vite. Add, edit, toggle, delete and filter tasks; saved in localStorage.
+Currently, two official plugins are available:
 
-## Run
-    npm install
-    npm run dev
+@vitejs/plugin-react uses Oxc
+@vitejs/plugin-react-swc uses SWC
+React Compiler
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see this documentation.
+
+Expanding the Oxlint configuration
+If you are developing a production application, we recommend enabling type-aware lint rules by installing tsrs and editing .oxlintrc.json:
+
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
