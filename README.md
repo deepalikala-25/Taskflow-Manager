@@ -1,16 +1,21 @@
-React + TypeScript + Vite
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# React + TypeScript + Vite
 
-Currently, two official plugins are available:
+This project uses a minimal setup to get React working with Vite, featuring Hot Module Replacement (HMR) and Oxlint rules for code quality and consistency.
 
-@vitejs/plugin-react uses Oxc
-@vitejs/plugin-react-swc uses SWC
-React Compiler
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see this documentation.
+## Official React Plugins
 
-Expanding the Oxlint configuration
-If you are developing a production application, we recommend enabling type-aware lint rules by installing tsrs and editing .oxlintrc.json:
+Two official plugins are currently available:
 
+- **[@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react)** – Uses Oxc for fast React refresh and development.
+- **[@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc)** – Uses SWC for fast compilation and React refresh.
+
+The React Compiler is not enabled in this template by default because it can impact development and build performance. To enable it, refer to the official React Compiler documentation.
+
+## Expanding the Oxlint Configuration
+
+For production applications, we recommend enabling type-aware linting rules by installing `tsrs` and updating your `.oxlintrc.json` configuration:
+
+```json
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
@@ -19,6 +24,12 @@ If you are developing a production application, we recommend enabling type-aware
   },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ]
   }
 }
+```
